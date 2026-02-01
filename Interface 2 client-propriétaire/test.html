@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Page Divisée</title>
+  <link rel="stylesheet" href="test.css">
+  <style>
+    .clickable {
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+    }
+    .clickable:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container inputs">
+    <div class="top-half">
+      <video autoplay muted loop class="vid">
+        <source src="assets/mp4/bg.mp4" type="video/mp4">
+        Votre navigateur ne supporte pas la vidéo HTML5.
+      </video>
+      <div class="image-center">
+        <img src="assets/img/logp4.png" alt="Image centrée" class="img">
+      </div>
+    </div>
+    <div class="bottom-half">
+      <div class="left-half center" style="background-color:#adb5bd">
+        <div style="text-align: center;">
+          <img src="assets/img/client2.png" alt="Image centrée" 
+               width="250" height="250" 
+               class="clickable" 
+               onclick="window.location.href='../Interface_3_client/CRUD.html'">
+          <h5>Client</h5>
+        </div>
+      </div>
+      <div class="right-half center" style="background-color:#3f5b5b;">
+        <div style="text-align: center;">
+          <img src="assets/img/Propriétaire2.png" alt="Image centrée" 
+               width="250" height="250" 
+               class="clickable" 
+               onclick="window.location.href='../Interface_4_proprietaire/html4.html'">
+          <h5>Propriétaire</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

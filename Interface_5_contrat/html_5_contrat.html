@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contrat</title>
+    <link rel="stylesheet" href="css_5_contrat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="Interface 4 proprietaire/assets/favicon.ico" />
+    <link rel="stylesheet" href="../Global/global.css" />
+  
+   
+</head>
+<body>
+    <button class="btn-back" onclick="goBack()">←</button>
+    <script>
+        function goBack() {
+        window.history.back(); 
+        // ou bien : window.location.href = "page_precedente.html";
+        }
+    </script>
+
+    <title>Icon Bar</title>
+  
+    <div id="global-navbar-container"></div>
+
+    <div class="crud">
+        <video class="bg-video" playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop"><source src="../Interface_3_client/assets/mp4/bg.mp4" type="video/mp4" /></video>
+        <div class="masthead masthead-content">
+        <div class="head">
+            <h2>Contrat</h2>
+            <p>AGENCE IMMOBILIERE N-B</p>
+        </div>
+        <button class="accordion-contrat">Signer contrat</button>
+        <div class="panel-contrat">
+          <div class="inputs">
+            <div class="signer-contrat">
+                <div class="autocomplete-container">
+                    <input type="text" id="clientInput" placeholder="Rechercher client par nom/prénom" autocomplete="off" />
+                    <ul id="clientList" class="autocomplete-list"></ul>
+                </div>
+                <div class="autocomplete-container">
+                    <input type="text" id="proprietaireInput" placeholder="Rechercher propreataire par nom/prénom" autocomplete="off" />
+                    <ul id="proprietaireList" class="autocomplete-list"></ul>
+                </div>
+                <div class="autocomplete-container">
+                    <input type="text" id="immeubletInput" placeholder="Rechercher immeuble" autocomplete="off" />
+                    <ul id="immeubleList" class="autocomplete-list"></ul>
+                </div>
+                <input type="date" id="date_debut" placeholder="Date début du contrat">
+                <input type="date" id="date_fin" placeholder="Date fin du contrat">
+                <input type="number" id="montant" placeholder="Montant du location">
+                <div class="type-location-group">
+                <label class="type-title">Type contrat (Propreataire_client) :</label>
+                <div class="radio-options">
+                    <label><input type="radio" name="Type_contrat" value="Homme_Homme">Homme_Homme</label>
+                    <label><input type="radio" name="Type_contrat" value="Homme_Femme">Homme_Femme</label>
+                    <label><input type="radio" name="Type_contrat" value="Femme_Femme">Femme_Femme</label>
+                    <label><input type="radio" name="Type_contrat" value="Femme_Homme">Femme_Homme</label>
+                </div>
+                </div>
+            </div>
+             <button id="submitBtn">Signer</button>
+          </div>
+        </div>
+
+    
+        <button class="accordion-contrat">Rechercher contrat</button>
+        <div class="panel-contrat" id="panel-container"> 
+        <div class="inputs">
+              
+        <div class="outputs">
+            <div class="searchBlock">
+                <input type="text" id="searchInput" placeholder="Chercher contrat">
+            </div>
+            <div id="deleteAll"></div>
+            <table>
+                <tr>
+                    <th>CIN du client</th>
+                    <th>CIN du propriétaire</th>
+                    <th>ID de l'immeuble</th>
+                    <th>Date début du contrat</th>
+                    <th>Date fin du contrat</th>
+                    <th>Montant du location</th>
+                    <th>type du contrat</th>
+                    <th>Supprimer contrat</th>
+                </tr>
+                <tbody id="tbody">
+                    
+                </tbody>
+            </table>
+        </div>
+        </div>
+    </div>
+    <script src="js_5_contrat.js"></script>
+    <script src="../Global/global.js"></script>

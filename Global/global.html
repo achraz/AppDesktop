@@ -1,0 +1,32 @@
+<!-- Chemin corrigé pour les icônes Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div class="icon-bar">
+  <a href="../Interface 2 client-propriétaire\test.html"><i title="Accueil" class="fas fa-home"></i></a>
+  <a href="../Interface_5_contrat/html_5_contrat.html"><i title="Contrat" class="fa-solid fa-file-signature"></i></a>
+  <a href="#" id="toggleSearch"><i title="Rechercher Immeuble" class="fas fa-search" id="searchIcon"></i></a>
+  <a href="#"><i title="Email" class="fas fa-envelope"></i></a>
+  <a href="#" id="bellIcon" class="bell-container">
+    <i title="Notifications" class="fas fa-bell"></i>
+    <span id="notifBadge"></span>
+  </a>
+
+  <div class="notification-dropdown" id="notificationDropdown">
+    <div class="notif-header"><b>Notifications :</b></div>
+    <div id="notifItemsContainer"></div>
+  </div>
+
+  <a href="https://www.facebook.com/people/Agence-immobili%C3%A8re-N-B/100067840085805/"><i title="Facebook" class="fab fa-facebook-f"></i></a>
+  <a href="https://www.instagram.com/agenceimmobiliere.n_b/"><i title="Instagram" class="fab fa-instagram"></i></a>
+  <a href="#"><i title="Tiktok" class="fab fa-tiktok"></i></a>
+</div>
+
+<div id="searchOverlay" class="search-overlay hidden">
+  <div class="search-modal">
+    <div class="search-bar-container">
+      <input type="text" id="searchInput" placeholder="Rechercher une adresse, type, etc.">
+      <i class="fas fa-times close-icon" id="closeSearch"></i>
+    </div>
+    <div id="immeubleGrid" class="immeuble-grid"></div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Payment Tracker</title>
+  <link rel="stylesheet" href="css_6_paiement.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" type="image/x-icon" href="Interface 4 proprietaire/assets/favicon.ico" />
+  <link rel="stylesheet" href="../Global/global.css" />
+</head>
+<body>
+  <button class="btn-back" onclick="goBack()">←</button>
+  <script>
+    function goBack() {
+      window.history.back(); 
+      // ou bien : window.location.href = "page_precedente.html";
+    }
+  </script>
+
+  <div id="global-navbar-container"></div>
+
+  <h1>Paiement mensuel</h1>
+
+  <div class="crud">
+    <video class="bg-video" playsinline autoplay muted loop>
+      <source src="../Interface_3_client/assets/mp4/bg.mp4" type="video/mp4" />
+    </video>
+
+    <div class="inputs">
+      <label>Client:
+        <select id="clientSelect">
+          <option value="">-- Choisissez un client --</option>
+        </select>
+      </label>
+
+      <label>CIN:
+        <input type="text" id="clientCin" readonly />
+      </label>
+    </div>
+
+    <div id="tablesContainer"></div>
+  </div>
+  <!--
+  <div class="extra">
+    <input type="text" id="cin-client-input" placeholder="Entrer CIN client">
+    <button onclick="afficherPaiementsClient(document.getElementById('cin-client-input').value)">Afficher paiements</button>
+  </div>
+  -->
+  <div id="paiements-container"></div>
+
+    <div id="paiementModal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="modalMonth"></h3>
+        <input type="number" id="montantInput" placeholder="Montant payé">
+        <button id="confirmerPaiementBtn">Confirmer</button>
+        <button onclick="fermerModal()">Annuler</button>
+      </div>
+    </div>
+
+    <button id="btnResetPaiements">🧹 Supprimer tous les paiements</button>
+
+  <script src="../Global/global.js"></script>
+  <script src="js_6_paiement.js"></script>
+</body>
+</html>

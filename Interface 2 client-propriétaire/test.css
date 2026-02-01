@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: sans-serif;
+  }
+
+  .container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-half {
+    position: relative;
+    height: 50%;
+    overflow: hidden;
+  }
+
+  .top-half video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    object-fit: cover;
+  }
+
+  .top-half .image-center {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .top-half .image-center img {
+    max-width: 200px;
+    height: auto;
+  }
+
+  .bottom-half {
+    height: 50%;
+    display: flex;
+  }
+
+  .left-half, .right-half {
+    flex: 1;
+   
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+  }
+
+  img {
+    clip-path: circle(50%);
+  }
+  .vid {
+    opacity: 0.8;;
+  }
+
+  .center {
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+
+  }
+
+
+
+
+
+
+
+  .clickable {
+  cursor: pointer;              /* Curseur main */
+  transition: transform 0.2s, 
+              box-shadow 0.2s;  /* Animation fluide */
+  }
+
+  .clickable:hover {
+  transform: scale(1.05);       /* Agrandir légèrement */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Ombre au survol */
+  }
+
+
+
+
+
+
+    

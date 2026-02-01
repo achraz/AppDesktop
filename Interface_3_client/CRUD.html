@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>client</title>
+    <link rel="stylesheet" href="crud.css">
+    <link rel="stylesheet" href="../Global/global.css" />
+</head>
+<body>
+
+    <button class="btn-back" onclick="goBack()">←</button>
+    <script>
+        function goBack() {
+        window.history.back(); 
+        // ou bien : window.location.href = "page_precedente.html";
+        }
+    </script>
+
+    <title>Icon Bar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+    <div id="global-navbar-container"></div>
+
+
+    <div class="crud">
+        <video class="bg-video" playsinline="playsinline" autoplay="autoplay" muted="muted" loop="loop"><source src="../Interface_3_client/assets/mp4/bg.mp4" type="video/mp4" /></video>
+        <div class="masthead masthead-content">
+        <div class="head">
+            <h2>Client</h2>
+            <p>AGENCE IMMOBILIERE N-B</p>
+        </div>
+        <button class="accordion">Ajouter client</button>
+        <div class="panel">
+        <div class="inputs">
+            <input placeholder="CIN" type="number" id="CIN">
+            <div class="client">
+                <input type="text" id="nom" placeholder="Nom">
+                <input type="text" id="prenom" placeholder="Prénom">
+                <input type="number" id="telephone" placeholder="telephone ">
+                <input type="text" id="adresse" placeholder="Adresse">
+            </div>
+             <button id="submitBtn">Soumettre</button>
+        </div>
+        </div>
+        <div class="outputs">
+            <div class="searchBlock">
+                <input type="text" id="searchInput" placeholder="Chercher client">
+               <!-- <div class="btnSearch">
+                    <button id="rechbtn">Rechercher</button>
+                    
+                </div>  -->
+            </div>
+            <div id="deleteAll"></div>
+            <div class="table-container">
+            <table>
+                <tr>
+                    <th>CIN</th>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>telephone </th>
+                    <th>Adresse</th>
+                    <th>Nombre des immeubles louées</th>
+                    <th>ID immeuble</th>
+                </tr>
+                <tbody id="tbody">
+                    
+                </tbody>
+            </table>
+            </div>
+        </div>
+        </div>
+    </div>
+    <script src="../Global/global.js"></script>
+    <script src="crud.js"></script>
+
+
+</body>
+</html>

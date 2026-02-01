@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Propriétaire</title>
+  <link rel="stylesheet" href="css_prop.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="icon" type="image/x-icon" href="Interface 4 proprietaire/assets/favicon.ico" />
+</head>
+<body>
+
+  <button class="btn-back" onclick="goBack()">←</button>
+  <script>
+      function goBack() {
+      window.history.back(); 
+      // ou bien : window.location.href = "page_precedente.html";
+      }
+  </script>
+
+  <div class="icon-bar">
+    <a href="../Interface 2 client-propriétaire/test.html"><i title="Accueil" class="fas fa-home"></i></a>
+    <a href="../Interface_5_contrat/html_5_contrat.html"><i title="Contrat" class="fa-solid fa-file-signature"></i></a>
+    <a href="#" id="toggleSearch"><i title="Rechercher Immeuble" class="fas fa-search" id="searchIcon"></i></a>
+    <a href="#"><i title="Email" class="fas fa-envelope"></i></a>
+    <a href="#" id="bellIcon" class="bell-container" style="position: relative; display: inline-block;">
+      <i title="Notifications" class="fas fa-bell"></i>
+      <span id="notifBadge" style="
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        width: 10px;
+        height: 10px;
+        background-color: red;
+        border-radius: 50%;
+        display: none;
+        pointer-events: none;
+      "></span>
+    </a>
+
+    <div class="notification-dropdown" id="notificationDropdown">
+      <div class="notif-header"><b style="color: brown;">Notifications : </b></div>
+      <div id="notifItemsContainer">
+        <!-- Notifications dynamiques ici -->
+      </div>
+    </div>
+
+    <a href="https://www.facebook.com/people/Agence-immobili%C3%A8re-N-B/100067840085805/"><i title="Facebook" class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/agenceimmobiliere.n_b/"><i title="Instagram" class="fab fa-instagram"></i></a>
+    <a href="#"><i title="Tiktok" class="fab fa-tiktok"></i></a>
+  </div>
+
+  <div class="crud">
+    <video class="bg-video" playsinline autoplay muted loop>
+      <source src="assets/mp4/bg.mp4" type="video/mp4" />
+    </video>
+
+    <div class="masthead masthead-content">
+      <div class="head">
+        <h2>Propriétaire</h2>
+        <p>AGENCE IMMOBILIERE N-B</p>
+      </div>
+
+      <!-- Ajouter Propriétaire -->
+      <button class="accordion-proprietaire">Ajouter Propriétaire</button>
+      <div class="panel-proprietaire">
+        <div class="inputs">
+          <input placeholder="CIN" type="number" id="CIN">
+          <div class="client">
+            <input type="text" id="nom" placeholder="Nom">
+            <input type="text" id="prenom" placeholder="Prénom">
+            <input type="number" id="telephone" placeholder="Tel">
+            <input type="text" id="adresse" placeholder="Adresse">
+          </div>
+          <button id="submitProprietaireBtn">Soumettre</button>
+        </div>
+      </div>
+
+      <!-- Ajouter Immeuble -->
+      <button class="accordion-immeuble">Ajouter Immeuble</button>
+      <div class="panel-immeuble">
+        <div id="panel-container">
+          <!-- Premier immeuble par défaut -->
+          <div class="immeuble-form">
+           <!-- <input placeholder="ID" type="number" class="ID">  -->
+            <input type="text" class="adresse_imm" placeholder="Adresse immeuble">
+            <input type="number" class="superficie" placeholder="Superficie">
+            <div class="type-immeuble-group">
+              <label class="type-title">Type immeuble :</label>
+              <div class="radio-options">
+                <label><input type="radio" name="type_immeuble1" value="appartement">Appartement</label>
+                <label><input type="radio" name="type_immeuble1" value="villa">Villa</label>
+                <label><input type="radio" name="type_immeuble1" value="magasin">Magasin</label>
+              </div>
+            </div>
+            <input type="number" class="montant_imme" placeholder="Montant estimé">
+            <div class="type-location-group">
+              <label class="type-title">Type location :</label>
+              <div class="radio-options">
+                <label><input type="radio" name="type_location1" value="commercial">Commercial</label>
+                <label><input type="radio" name="type_location1" value="habitation">Habitation</label>
+              </div>
+            </div>
+            <input type="text" class="commentaire" placeholder="Commentaire">
+            <input placeholder="CIN Propriétaire" type="number" class="CIN_prop">
+            <div class="upload-section">
+              <label class="upload-label">📎 Télécharger des photos :</label>
+              <input type="file" class="imageUpload" multiple />
+              <button class="upload-button" type="button">
+                <i class="fas fa-upload"></i>
+              </button>
+            </div>
+            <img class="imagePreview" style="display:none; width:100px;" />
+
+            
+            <h5>------------------------------------------------------ FIN FORMULAIRE ------------------------------------------------------</h5>
+          </div>
+        </div>
+
+        <div id="addPanelContainer">
+          <button id="addPanelBtn">+ Plus</button>
+        </div>
+
+        <!-- Bouton pour tout soumettre -->
+        <div style="margin-top: 20px;">
+          <button id="submitAllImmeublesBtn">Soumettre tous les immeubles</button>
+        </div>
+      </div>
+
+      <!-- Résultat -->
+      <div class="outputs">
+        <div class="searchBlock">
+          <input type="text" id="chercher" placeholder="Chercher Propriétaire">
+        </div>
+        <div id="deleteAll"></div>
+        <div class="table-container">
+        <table>
+          <tr>
+            <th>CIN</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Tel</th>
+            <th>Adresse</th>
+            <th>NB des immeubles</th>
+            <th>portefeuille</th>
+          </tr>
+          <tbody id="tbody"></tbody>
+        </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<div id="searchOverlay" class="search-overlay hidden">
+  <div class="search-modal">
+    <div class="search-bar-container">
+      <input type="text" id="searchInput" placeholder="Rechercher une adresse, type, etc.">
+      <i class="fas fa-times close-icon" id="closeSearch"></i>
+    </div>
+    <div id="immeubleGrid" class="immeuble-grid"></div>
+  </div>
+</div>
+
+  <div id="retraitModal" class="modal-container">
+    <div class="modal-box">
+      <h2>Retrait du portefeuille</h2>
+      <p>Montant à retirer :</p>
+      <input type="number" id="montantRetrait" min="1" placeholder="saisir un montant" />
+      
+      <div class="modal-actions">
+        <button id="confirmerRetrait" class="btn-confirm">Retirer</button>
+        <button id="annulerRetrait" class="btn-cancel">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="bilanModal" class="modal-container2">
+    <div class="modal-box2">
+      <h2>Bilan du Propriétaire</h2>
+      <div id="bilanContent"></div>
+      <button id="fermerBilan" style="margin-top: 20px;">Fermer</button>
+    </div>
+  </div>
+
+
+
+
+  <!-- JavaScript external -->
+  <script src="script_prop.js"></script>
+</body>
+</html>

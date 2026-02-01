@@ -1,0 +1,13 @@
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    window.electronAPI.getImmobiliers().then((immeubles) => {
+      console.log("✅ Immeubles récupérés :", immeubles);
+      // Optionnel : Affiche un message si liste vide
+      if (immeubles.length === 0) {
+        console.log("ℹ️ Aucun immeuble trouvé dans la base de données.");
+      }
+    }).catch((err) => {
+      console.error("❌ Erreur lors de la récupération des immeubles :", err);
+    });
+  });
+</script>
